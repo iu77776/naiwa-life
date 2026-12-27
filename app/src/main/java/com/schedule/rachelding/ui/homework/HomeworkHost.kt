@@ -119,7 +119,6 @@ fun HomeworkHost(
 
                 val homeworkListState = rememberLazyListState()
                 var source by remember { mutableStateOf(0) }
-                var zhidaoRefresh by remember { mutableStateOf(0) }
                 val detail = state.detail
                 // 缓存最后一份已加载的详情，退出动画期间不会闪回骨架屏
                 var lastDetail by remember { mutableStateOf<HomeworkDetail?>(null) }
@@ -146,7 +145,7 @@ fun HomeworkHost(
                             onBack = { onBack() },
                             refreshing = source == 0 && state.refreshing,
                             onRefresh = {
-                                if (source == 0) vm.refresh(force = true) else zhidaoRefresh++
+                                if (source == 0) vm.refresh(force = true)
                             },
                         )
                         Box(Modifier.fillMaxWidth().weight(1f)) {
@@ -168,8 +167,8 @@ fun HomeworkHost(
                                     onConsumeToast = vm::consumeToast,
                                 )
                             } else {
-                                // ② 智慧树原生只读面板，复用 App 内登录态
-                                ZhidaoPanel(refreshKey = zhidaoRefresh)
+                                // 保留智慧树入口，但暂时关闭接入。
+                                ZhidaoUnsupportedPanel()
                             }
                         }
                     }
@@ -388,6 +387,28 @@ private fun HomeworkSourceHeader(
             Spacer(Modifier.width(8.dp))
             HomeworkSourceTab("智慧树", source == 1, Modifier.weight(1f)) { onSourceChange(1) }
         }
+    }
+}
+
+@Composable
+private fun ZhidaoUnsupportedPanel() {
+    Column(
+        Modifier.fillMaxSize().padding(horizontal = 28.dp),
+        horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
+        verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
+    ) {
+        Text(
+            "暂不支持智慧树",
+            fontSize = 18.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = HwColor.ink,
+        )
+        Spacer(Modifier.height(10.dp))
+        Text(
+            "智慧树作业接入暂时关闭，请切换到「学习通」查看作业。",
+            fontSize = 13.sp,
+            color = HwColor.sub,
+        )
     }
 }
 

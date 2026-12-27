@@ -6,17 +6,17 @@
 
 - 应用名：奶娃生活
 - `applicationId`：`com.huc.campuslife`
-- `versionCode`：225 / `versionName`：2.0.25
+- `versionCode`：226 / `versionName`：2.0.26
 - 发布签名：沿用旧版「奶娃生活 1.0.1」的 release 密钥（`CN=Naiwa Life`），可覆盖升级旧 App。
 - 默认桌面图标：黄色「流星」图标。已移除 App 内的桌面图标切换入口，启动时强制使用流星图标。
-- 2.0.25 的应用内更新源指向本仓库的 GitHub Releases（`https://api.github.com/repos/iu77776/naiwa-life/releases/latest`）。
-- 2.0.24 及更早版本不会自动检查更新；这些版本的用户需要手动安装一次 2.0.25。
+- 当前版本的应用内更新源指向本仓库的 GitHub Releases（`https://api.github.com/repos/iu77776/naiwa-life/releases/latest`）。
+- `2.0.25` 起可以从本仓库检查并下载新版本；`2.0.24` 及更早版本不会自动检查更新，需要手动安装一次 `2.0.25` 或更新的正式版。
 - 安装包与完整源码包的大小、SHA-256、源码目录结构和校验记录见 [SOURCE_STATUS.md](SOURCE_STATUS.md)。
 
 ## 获取与更新
 
 - [GitHub Releases](https://github.com/iu77776/naiwa-life/releases/latest)：下载正式安装包。
-- 仓库的 `main` 分支收录 2.0.25 完整工程源码（包括 Gradle Wrapper、应用资源、测试、Python 脚本和第三方库文件）。源码包不含签名密钥和真实的本机构建配置。
+- 仓库的 `main` 分支收录 2.0.26 完整工程源码（包括 Gradle Wrapper、应用资源、测试、Python 脚本和第三方库文件）。源码包不含签名密钥和真实的本机构建配置。
 - 以后发版时，提高 `versionCode` / `versionName` 并构建 APK，再在本仓库发布一个**正式 Release**（不要设为草稿或预发布），上传名称以 `.apk` 结尾的附件。应用查询 `/releases/latest`，选择附件列表中的 APK。
 - 上游 SchedR 的历史说明、推广文档与旧网站已归档到 [`docs/upstream/`](docs/upstream/README.md)，仅供溯源与 MIT 署名，不代表当前应用入口或当前更新地址。
 
@@ -146,3 +146,4 @@ export CHAQUOPY_PYTHON=/usr/bin/python3.12
 - 移除「今天没有课了」通知；当天课程全部结束后直接撤下课程通知。
 - 好友页明确区分「好友码」和「课表分享文本」：好友码只用于认人；卡片上新增“分享我的课表/导入好友课表”，导入框遇到 6 位好友码会提示正确做法，分享弹窗新增系统发送。
 - 移除好友码相关入口和字段：好友页只保留「分享我的课表 / 导入好友课表」，课表通过 SCHEDR1 文本交换；旧好友数据里的好友码自动忽略。
+- 作业页保留「智慧树」来源入口，但点击后暂时显示「暂不支持智慧树」；学习通作业不受影响。

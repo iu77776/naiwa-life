@@ -1,6 +1,6 @@
 # 上游 SchedR 资料归档
 
-本目录保存本项目所基于的 SchedR 上游资料，仅供溯源与 MIT 署名，不是当前应用 2.0.25 的功能说明、发布入口或更新地址。
+本目录保存本项目所基于的 SchedR 上游资料，仅供溯源与 MIT 署名，不是当前应用 2.0.26 的功能说明、发布入口或更新地址。
 
 - [`SchedR-README.md`](SchedR-README.md)：收到的源码包中上游项目的 README 原文，包含项目背景、作者署名和历史功能说明。
 - [`SchedR-PROMO.md`](SchedR-PROMO.md)：上游项目的 PROMO 原文。
