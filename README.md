@@ -1,0 +1,1 @@
+# naiwa-life
