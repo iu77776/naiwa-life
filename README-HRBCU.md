@@ -1,4 +1,4 @@
-# 奶娃生活（ivtiz · 哈尔滨商业大学版）
+# 奶娃生活（SchedR · 哈尔滨商业大学版）
 
 基于 [SchedR](https://github.com/Alansmaolt/SchedR)（MIT，含 Youwu 的 MIT 代码）改造的哈尔滨商业大学校园 App。
 
@@ -6,12 +6,10 @@
 
 - 应用名：奶娃生活
 - `applicationId`：`com.huc.campuslife`
-- `versionCode`：225 / `versionName`：2.0.25
+- `versionCode`：211 / `versionName`：2.0.11
 - 发布签名：沿用旧版「奶娃生活 1.0.1」的 release 密钥（`CN=Naiwa Life`），可覆盖升级旧 App。
 - 默认桌面图标：黄色「流星」图标。已移除 App 内的桌面图标切换入口，启动时强制使用流星图标。
-- 2.0.25 的应用内更新源指向本仓库的 GitHub Releases（`https://api.github.com/repos/iu77776/naiwa-life/releases/latest`）。
-- 2.0.24 及更早版本不会自动检查更新；这些版本的用户需要手动安装一次 2.0.25。
-- 本文档下方较长的改造记录是早期版本的开发笔记，部分细节可能尚未同步到 2.0.25。源码包的校验状态见 [SOURCE_STATUS.md](SOURCE_STATUS.md)。
+- 原 SchedR 的更新检查已关闭，避免被提示安装回原项目。
 
 ## 本次主要改造
 
